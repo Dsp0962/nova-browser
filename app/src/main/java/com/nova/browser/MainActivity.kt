@@ -37,7 +37,7 @@ class MainActivity : Activity() {
         "Google" to "https://www.google.com", "YouTube" to "https://www.youtube.com",
         "Wikipedia" to "https://www.wikipedia.org", "GitHub" to "https://github.com",
         "PTI" to "https://www.ptinews.com", "IMD" to "https://mausam.imd.gov.in",
-        "IRCTC" to "https://www.irctc.co.in"
+        "IRCTC" to "https://www.irctc.co.in", "ChatGPT" to "https://chatgpt.com"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,7 +85,18 @@ class MainActivity : Activity() {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
             group.forEach { (name, url) ->
                 val tile = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(dp(3), dp(8), dp(3), dp(18)); setOnClickListener { openUrl(url) } }
-                tile.addView(label(name.take(1), 28f, Color.WHITE, true).apply { gravity = Gravity.CENTER; background = rounded(0xFF30323B.toInt(), 40); layoutParams = LinearLayout.LayoutParams(dp(68), dp(68)) })
+                val iconColor = when (name) {
+                    "Google" -> 0xFF4285F4.toInt()
+                    "YouTube" -> 0xFFE62117.toInt()
+                    "Wikipedia" -> 0xFF555B66.toInt()
+                    "GitHub" -> 0xFF24292F.toInt()
+                    "PTI" -> 0xFF168A39.toInt()
+                    "IMD" -> 0xFF168A39.toInt()
+                    "IRCTC" -> 0xFF5B16A8.toInt()
+                    "ChatGPT" -> 0xFF147D68.toInt()
+                    else -> 0xFF30323B.toInt()
+                }
+                tile.addView(label(name.take(1), 28f, Color.WHITE, true).apply { gravity = Gravity.CENTER; background = rounded(iconColor, 40); layoutParams = LinearLayout.LayoutParams(dp(68), dp(68)) })
                 tile.addView(label(name, 13f, Color.WHITE, true).apply { gravity = Gravity.CENTER; setPadding(0, dp(7), 0, 0) })
                 row.addView(tile, LinearLayout.LayoutParams(0, -2, 1f))
             }
