@@ -78,6 +78,7 @@ class MainActivity : Activity() {
 
         val geckoRuntime = runtime ?: GeckoRuntime.create(this).also { runtime = it }
         session = GeckoSession()
+        session.setContentDelegate(object : GeckoSession.ContentDelegate {})
         session.open(geckoRuntime)
         geckoView.setSession(session)
         session.loadUri("https://www.google.com")
