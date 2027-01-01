@@ -54,7 +54,7 @@ class MainActivity : Activity() {
         val geckoRuntime = runtime ?: GeckoRuntime.create(this).also { runtime = it }
         session = GeckoSession()
         session.open(geckoRuntime)
-        browserView = GeckoView(this).apply { setSession(session) }
+        browserView = GeckoView(this).apply { setSession(this@MainActivity.session) }
         showHome()
     }
 
