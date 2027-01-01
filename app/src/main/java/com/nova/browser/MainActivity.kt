@@ -44,7 +44,7 @@ class MainActivity : Activity() {
 
         addressBar = EditText(this).apply {
             hint = "Search or enter address"
-            singleLine = true
+            setSingleLine(true)
             textSize = 15f
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
